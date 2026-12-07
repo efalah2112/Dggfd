@@ -2080,3 +2080,196 @@ code {
     font-family: monospace;
     font-size: 12px;
 }
+
+
+/* Unified dashboard page system: keep every section visually consistent with Overview */
+.page-section {
+    animation: pageFadeIn .22s ease both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-section > .page-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0 16px;
+    margin: 0 0 22px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: clamp(21px, 2.2vw, 28px);
+}
+
+.page-section > .page-desc,
+.page-section > p.section-desc {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: -8px 0 22px;
+}
+
+.page-section > .content-section,
+.page-section > section.content-section,
+.page-section > .premium-card,
+.page-section > .status-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: clamp(16px, 2.2vw, 25px);
+    margin: 0 0 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    backdrop-filter: blur(10px);
+}
+
+.page-section .content-section h2,
+.page-section .content-section h3 {
+    color: var(--text-white);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.page-section .content-section h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-section .content-section h3 {
+    font-size: 15px;
+}
+
+.page-section .form-group label {
+    color: #c4cbd4;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.page-section .form-input,
+.page-section .form-select,
+.page-section .form-textarea {
+    min-height: 44px;
+    border-radius: 10px;
+    background: rgba(10, 14, 18, .55);
+    border-color: rgba(139, 148, 158, .22);
+}
+
+.page-section .form-input:hover,
+.page-section .form-select:hover,
+.page-section .form-textarea:hover {
+    border-color: rgba(88, 101, 242, .55);
+}
+
+.page-section .save-btn,
+.page-section .add-btn,
+.page-section .gradient-btn,
+.page-section .secondary-btn,
+.page-section .accent-btn {
+    min-height: 42px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.page-section .stats-grid {
+    margin-bottom: 20px;
+}
+
+.page-section .stat-card {
+    min-height: 92px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
+}
+
+.page-section .data-table {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.page-section .data-table th {
+    background: rgba(88, 101, 242, .12);
+    color: #cbd2ff;
+    white-space: nowrap;
+}
+
+.page-section .data-table td,
+.page-section .data-table th {
+    border-bottom-color: var(--border-color);
+}
+
+.page-section .shop-type-item,
+.page-section .role-item,
+.page-section .item-row,
+.page-section .tax-price-item,
+.page-section .ticket-section,
+.page-section .rule-card,
+.page-section .category-card,
+.page-section .log-card {
+    border-radius: 12px;
+    border-color: var(--border-color);
+    background: rgba(255, 255, 255, .035);
+}
+
+.page-section .filter-row,
+.page-section .button-row,
+.page-section .quick-actions,
+.page-section .top-actions {
+    flex-wrap: wrap;
+}
+
+.page-section .loading,
+.page-section .no-data,
+.page-section .no-data-center {
+    border-radius: 12px;
+    background: rgba(255,255,255,.025);
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 16px;
+    }
+    .content-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .header-buttons {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .page-section > .content-section,
+    .page-section > section.content-section {
+        padding: 16px;
+    }
+    .page-section .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 520px) {
+    .page-section > .page-title {
+        font-size: 21px;
+        margin-bottom: 16px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 14px;
+        gap: 10px;
+    }
+    .stat-info h3 {
+        font-size: 19px;
+    }
+    .header-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 12px;
+    }
+}
